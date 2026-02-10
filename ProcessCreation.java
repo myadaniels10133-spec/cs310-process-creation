@@ -19,12 +19,14 @@ public class ProcessCreation {
         //Parent
         long parentPid = ProcessHandle.current().pid();
         System.out.println("[Parent] PID: " + parentPid + " - Process Started");
-        System.out.println("[Parent] Spawning Child Processes");
+        System.out.println("[Parent] Spawning Child Processes...");
 
         List<Process> children = new ArrayList<>();
 
+        String classPath = "C:\\Users\\myada\\OneDrive\\Documents\\GitHub\\cs310-process-creation";
+
         for (int i = 0; i < 3; i++){
-            ProcessBuilder pb = new ProcessBuilder("java", "ProcessDemo", "child");
+            ProcessBuilder pb = new ProcessBuilder("java", "-cp", classPath,"ProcessCreation", "child");
             pb.inheritIO();
             children.add(pb.start());
         }
